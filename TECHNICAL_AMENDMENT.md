@@ -1,0 +1,3 @@
+# Dependency amendment before any scores
+
+The first invocation after protocol commit38a1e86 failed while importing sentence-transformers: `ModuleNotFoundError: No module named requests`. No model loaded, output directory was created, or vector/link score was produced. The frozen requirements-lock.txt is preserved as the failed initial environment. Installing requests2.32.5 resolved the import. requirements-runtime-lock.txt records the repaired environment. No cohort, protocol, pooling, checkpoint, threshold, endpoint, collector, analyzer or checker changed. This amendment precedes the first successful collection and is not a scientific retune.

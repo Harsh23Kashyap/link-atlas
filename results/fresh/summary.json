@@ -1,0 +1,29 @@
+{
+  "minilm": {
+    "episode_directions": 48,
+    "grid_stable": 11,
+    "interval_stable": 11,
+    "grid_missed_changes": 0,
+    "interval_guaranteed_moves": 91,
+    "reference_boundary_ties": 0,
+    "reference_zero_selected": 0,
+    "candidates_evaluated": 4868
+  },
+  "lexical": {
+    "episode_directions": 48,
+    "grid_stable": 20,
+    "interval_stable": 20,
+    "grid_missed_changes": 0,
+    "interval_guaranteed_moves": 16,
+    "reference_boundary_ties": 48,
+    "reference_zero_selected": 128,
+    "candidates_evaluated": 250
+  },
+  "limits": [
+    "authored traces only",
+    "no human creative-quality or influence ground truth",
+    "lexical thresholds not calibrated to embedding thresholds",
+    "numerical interval scan, tolerance1e-9; not formal proof",
+    "original participant study not reproduced"
+  ]
+}

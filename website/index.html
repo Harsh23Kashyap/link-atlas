@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect threshold-sensitive critical moves in24 authored creative traces, using saved MiniLM embeddings and a lexical comparison."
+    />
+    <title>Link Atlas · A threshold review desk</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to linkograph</a>
+    <header>
+      <a class="brand" href="#"
+        ><svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M4 7h24M4 7l12 17L28 7M10 7l6 9 6-9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          /></svg
+        >Link Atlas</a
+      >
+      <nav aria-label="Main">
+        <a href="#desk">Review moves</a><a href="#local">Local matrix</a
+        ><a href="https://github.com/Harsh23Kashyap/link-atlas">Code ↗</a>
+      </nav>
+      <label class="scale"
+        >Text size<select id="scale">
+          <option value="1">100%</option>
+          <option value="1.15">115%</option>
+          <option value="1.3">130%</option>
+        </select></label
+      >
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">A study of fuzzy linkography</p>
+          <h1>Which ideas stay<br />on the map?</h1>
+          <p class="lead">
+            A small threshold change can change which moves a linkograph calls
+            critical. Keep the words beside the score.
+          </p>
+          <a class="primary" href="#desk"
+            >Inspect a trace <span aria-hidden="true">↘</span></a
+          >
+        </div>
+        <aside class="finding">
+          <strong>11<span>/48</span></strong>
+          <p>
+            MiniLM episode/direction combinations kept the same three selected
+            moves across seven thresholds.
+          </p>
+          <p class="small">
+            24 authored traces. The interval analysis found no extra changes
+            missed by the grid. Stability does not establish creative
+            importance.
+          </p>
+        </aside>
+      </section>
+      <section id="desk" tabindex="-1" aria-labelledby="desk-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Review desk</p>
+            <h2 id="desk-title">Follow an idea through the links.</h2>
+          </div>
+          <p class="small">
+            Saved embeddings. No model or text is sent to a server.
+          </p>
+        </div>
+        <div class="controls">
+          <label>Scene<select id="scene" disabled></select></label
+          ><label
+            >Variant<select id="variant" disabled>
+              <option value="base">Original authored trace</option>
+              <option value="exact-copy">Exact-copy replacement</option>
+              <option value="paraphrase">Paraphrase replacement</option>
+            </select></label
+          ><label
+            >Representation<select id="model" disabled>
+              <option value="minilm">MiniLM embeddings</option>
+              <option value="lexical">Lexical TF-IDF</option>
+            </select></label
+          ><label
+            >Direction<select id="direction" disabled>
+              <option value="fore">Forelinks · to later moves</option>
+              <option value="back">Backlinks · to earlier moves</option>
+            </select></label
+          >
+        </div>
+        <div id="status" role="status">Loading the saved trace index…</div>
+        <button id="retry" hidden>Retry loading</button>
+        <div id="review" hidden>
+          <div class="threshold">
+            <label for="threshold"
+              >Similarity threshold <output id="threshold-value">0.35</output
+              ><input
+                type="range"
+                id="threshold"
+                min="20"
+                max="50"
+                step="1"
+                value="35"
+            /></label>
+            <div class="sweep">
+              <button id="reference">Paper threshold 0.35</button
+              ><button id="play">Sweep thresholds</button>
+            </div>
+            <p class="small">
+              Cutoff for drawing a link, not a probability of correctness. Range
+              0.20–0.50.
+            </p>
+          </div>
+          <p id="verdict" class="verdict"></p>
+          <div class="workspace">
+            <div class="graph-panel">
+              <div class="graph-head">
+                <span id="trace-title"></span
+                ><span class="small">Select a move in the list</span>
+              </div>
+              <div
+                class="graph-scroll"
+                tabindex="0"
+                role="region"
+                aria-label="Linkograph; scroll horizontally on a narrow screen"
+              >
+                <svg
+                  id="graph"
+                  viewBox="0 0 900 480"
+                  role="img"
+                  aria-labelledby="graph-title graph-description"
+                >
+                  <title id="graph-title">Linkograph</title>
+                  <desc id="graph-description">
+                    Moves appear in time order. Darker links have greater
+                    threshold-rescaled similarity. The selected move is
+                    highlighted.
+                  </desc>
+                </svg>
+              </div>
+              <div class="legend">
+                <span class="sample"></span>Link weight
+                <span class="small"
+                  >Stronger association ≠ greater human influence</span
+                >
+              </div>
+              <article class="move-detail">
+                <p class="eyebrow" id="move-id"></p>
+                <h3 id="move-text"></h3>
+                <p id="move-proof"></p>
+              </article>
+              <p class="graph-hint small">
+                On small screens, scroll the graph sideways. Full move text is
+                in the list below.
+              </p>
+              <h3 class="curve-title">
+                Selected move’s score across thresholds
+              </h3>
+              <svg
+                id="curve"
+                viewBox="0 0 900 210"
+                role="img"
+                aria-labelledby="curve-label"
+              >
+                <title id="curve-label">
+                  Selected move weight over the seven declared thresholds
+                </title>
+              </svg>
+              <div
+                class="table-wrap"
+                tabindex="0"
+                aria-label="Selected move scores"
+              >
+                <table>
+                  <caption>
+                    Seven saved threshold settings
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>Threshold</th>
+                      <th>Score</th>
+                      <th>Rank</th>
+                      <th>Guaranteed top three</th>
+                    </tr>
+                  </thead>
+                  <tbody id="score-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <aside class="moves-panel">
+              <h3>Moves in score order</h3>
+              <p class="small">
+                First three use a stable index tie-break. “Guaranteed” accounts
+                for boundary ties.
+              </p>
+              <div id="moves"></div>
+            </aside>
+          </div>
+          <details>
+            <summary>All interval-candidate evidence</summary>
+            <p>
+              The numerical scan visits activation boundaries, pairwise score
+              crossings and interval midpoints. Ties use tolerance 1e−9. It is
+              not a formal real-arithmetic proof.
+            </p>
+            <p id="interval-summary"></p>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              aria-label="Interval candidate table"
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th>Threshold</th>
+                    <th>Selected moves</th>
+                    <th>Guaranteed moves</th>
+                  </tr>
+                </thead>
+                <tbody id="interval-rows"></tbody>
+              </table>
+            </div>
+          </details>
+          <section class="notes">
+            <div>
+              <h3>Keep a review note.</h3>
+              <p class="small">
+                Saved for this trace in this browser. Export includes the exact
+                threshold, direction, representation and source hashes.
+              </p>
+            </div>
+            <div>
+              <label for="note">Personal review note</label
+              ><textarea
+                id="note"
+                rows="3"
+                maxlength="5000"
+                dir="auto"
+              ></textarea>
+              <div class="actions">
+                <button id="save">Save note</button
+                ><button id="cancel">Cancel edits</button
+                ><button id="export" class="primary">Export review ↓</button>
+              </div>
+              <p id="note-status" role="status"></p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="local">
+        <p class="eyebrow">Local numerical example</p>
+        <h2>Bring a similarity matrix.</h2>
+        <p>
+          Review precomputed links from another tool. This browser does not
+          embed your text or check whether the matrix comes from valid
+          embeddings.
+        </p>
+        <details>
+          <summary>Open the local matrix desk</summary>
+          <label for="matrix">Matrix JSON, with optional labels</label
+          ><textarea id="matrix" rows="7" spellcheck="false">
+{"matrix":[[1,0.8,0.4,0.2],[0.8,1,0.3,0.6],[0.4,0.3,1,0.5],[0.2,0.6,0.5,1]],"labels":["Initial idea","Refinement","Side path","Combination"]}</textarea
+          >
+          <p class="small">
+            4–20 moves. Symmetric values between −1 and 1, diagonal 1. Maximum
+            40,000 input characters. Local only.
+          </p>
+          <div class="actions">
+            <button id="calculate" class="primary">Review local links</button
+            ><button id="clear">Clear local result</button>
+          </div>
+          <p id="local-error" role="alert"></p>
+          <div id="local-result" hidden>
+            <p id="local-verdict"></p>
+            <div id="local-rows"></div>
+            <button id="local-export">Export local review ↓</button>
+          </div>
+        </details>
+      </section>
+      <section class="research">
+        <p class="eyebrow">What the run establishes</p>
+        <h2>Sensitivity, with the limits attached.</h2>
+        <p>
+          The seven-point grid and finer interval scan agreed on which MiniLM
+          selections were stable in this suite. There is no demonstrated
+          detection gain over the grid.
+        </p>
+        <details>
+          <summary>Study, controls and actual results</summary>
+          <p>
+            Eight authored twelve-move scenes, each in base, exact-copy and
+            author-intended paraphrase variants. Only move9 changes. The 104
+            unique texts were embedded with the paper’s all-MiniLM-L6-v2 model,
+            pinned locally and run on CPU. No participant data or human
+            critical-move labels were used.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>48 episode/direction combinations</th>
+                  <th>MiniLM</th>
+                  <th>Lexical TF-IDF</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Stable selected set across grid</th>
+                  <td>11</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <th>Stable across interval candidates</th>
+                  <td>11</td>
+                  <td>20</td>
+                </tr>
+                <tr>
+                  <th>Reference boundary ties</th>
+                  <td>0</td>
+                  <td>48</td>
+                </tr>
+                <tr>
+                  <th>Zero-score selected moves</th>
+                  <td>0</td>
+                  <td>128</td>
+                </tr>
+                <tr>
+                  <th>Guaranteed interval memberships</th>
+                  <td>91</td>
+                  <td>16</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Memberships sum across combinations, maximum 144; they are not
+            counts of distinct ideas. Lexical stability often reflects
+            zero-score tie-breaking. Equal thresholds are not calibrated across
+            representations.
+          </p>
+          <p>
+            An independent checker reconstructed 6,912 cosine entries and every
+            saved score, rank and interval candidate. The first run was
+            preserved before an unchanged fresh collection; all five scientific
+            outputs are byte-identical. The initial missing dependency and
+            repair are documented in the repository.
+          </p>
+        </details>
+        <details>
+          <summary>Paper, attribution and next study</summary>
+          <p>
+            This is an independent extension of
+            <a href="https://arxiv.org/abs/2502.04599v2"
+              >Fuzzy Linkography: Automatic Graphical Summarization of Creative
+              Activity Traces</a
+            >, Smith et al., C&C 2025, coauthored by Max Kreminski. The paper
+            describes threshold 0.35 and identifies threshold selection and
+            interpretation as limitations.
+          </p>
+          <p>
+            The
+            <a href="https://github.com/mkremins/fuzzy-linkography"
+              >released implementation</a
+            >
+            was read at pin 4f6f4634dafb68dba60297e7c161c496a6407511. Its code,
+            figures and datasets are not redistributed here. The paper’s
+            participant results are not reproduced. This tool does not establish
+            creativity, causality or which ideas a designer actually valued.
+          </p>
+          <p>
+            A next study would compare these flags with independently collected
+            human judgments, including disagreements and clear consent for any
+            activity traces. That study has not been run.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap · Link Atlas</span
+      ><a href="https://github.com/Harsh23Kashyap/link-atlas"
+        >Code, protocol & saved outputs ↗</a
+      >
+    </footer>
+  </body>
+</html>

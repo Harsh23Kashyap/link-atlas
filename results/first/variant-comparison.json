@@ -1,0 +1,578 @@
+[
+  {
+    "scene": 1,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 5,
+    "variant_move9_rank": 3,
+    "rank_change": -2
+  },
+  {
+    "scene": 1,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 5,
+    "variant_move9_rank": 1,
+    "rank_change": -4
+  },
+  {
+    "scene": 1,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 1,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 1,
+    "rank_change": -8
+  },
+  {
+    "scene": 1,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 5,
+    "variant_move9_rank": 4,
+    "rank_change": -1
+  },
+  {
+    "scene": 1,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 5,
+    "variant_move9_rank": 2,
+    "rank_change": -3
+  },
+  {
+    "scene": 1,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 1,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 2,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 11,
+    "variant_move9_rank": 11,
+    "rank_change": 0
+  },
+  {
+    "scene": 2,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 6,
+    "variant_move9_rank": 1,
+    "rank_change": -5
+  },
+  {
+    "scene": 2,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 2,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 1,
+    "rank_change": -8
+  },
+  {
+    "scene": 2,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 11,
+    "variant_move9_rank": 10,
+    "rank_change": -1
+  },
+  {
+    "scene": 2,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 6,
+    "variant_move9_rank": 2,
+    "rank_change": -4
+  },
+  {
+    "scene": 2,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 2,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 3,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 7,
+    "variant_move9_rank": 9,
+    "rank_change": 2
+  },
+  {
+    "scene": 3,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 1,
+    "variant_move9_rank": 1,
+    "rank_change": 0
+  },
+  {
+    "scene": 3,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 3,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 1,
+    "rank_change": -8
+  },
+  {
+    "scene": 3,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 7,
+    "variant_move9_rank": 9,
+    "rank_change": 2
+  },
+  {
+    "scene": 3,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 1,
+    "variant_move9_rank": 1,
+    "rank_change": 0
+  },
+  {
+    "scene": 3,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 3,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 4,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 7,
+    "variant_move9_rank": 7,
+    "rank_change": 0
+  },
+  {
+    "scene": 4,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 8,
+    "variant_move9_rank": 2,
+    "rank_change": -6
+  },
+  {
+    "scene": 4,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 4,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 1,
+    "rank_change": -8
+  },
+  {
+    "scene": 4,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 7,
+    "variant_move9_rank": 4,
+    "rank_change": -3
+  },
+  {
+    "scene": 4,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 8,
+    "variant_move9_rank": 5,
+    "rank_change": -3
+  },
+  {
+    "scene": 4,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 4,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 5,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 2,
+    "rank_change": -7
+  },
+  {
+    "scene": 5,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 12,
+    "variant_move9_rank": 2,
+    "rank_change": -10
+  },
+  {
+    "scene": 5,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 5,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 1,
+    "rank_change": -8
+  },
+  {
+    "scene": 5,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 4,
+    "rank_change": -5
+  },
+  {
+    "scene": 5,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 12,
+    "variant_move9_rank": 2,
+    "rank_change": -10
+  },
+  {
+    "scene": 5,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 5,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 6,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 3,
+    "rank_change": -6
+  },
+  {
+    "scene": 6,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 5,
+    "variant_move9_rank": 1,
+    "rank_change": -4
+  },
+  {
+    "scene": 6,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 6,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 1,
+    "rank_change": -8
+  },
+  {
+    "scene": 6,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 3,
+    "rank_change": -6
+  },
+  {
+    "scene": 6,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 5,
+    "variant_move9_rank": 4,
+    "rank_change": -1
+  },
+  {
+    "scene": 6,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 6,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 7,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 7,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 4,
+    "variant_move9_rank": 1,
+    "rank_change": -3
+  },
+  {
+    "scene": 7,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 7,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 1,
+    "rank_change": -8
+  },
+  {
+    "scene": 7,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 8,
+    "rank_change": -1
+  },
+  {
+    "scene": 7,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 4,
+    "variant_move9_rank": 4,
+    "rank_change": 0
+  },
+  {
+    "scene": 7,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 7,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 8,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 10,
+    "variant_move9_rank": 3,
+    "rank_change": -7
+  },
+  {
+    "scene": 8,
+    "variant": "exact-copy",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 3,
+    "variant_move9_rank": 2,
+    "rank_change": -1
+  },
+  {
+    "scene": 8,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 8,
+    "variant": "exact-copy",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 1,
+    "rank_change": -8
+  },
+  {
+    "scene": 8,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "fore",
+    "base_move9_rank": 10,
+    "variant_move9_rank": 5,
+    "rank_change": -5
+  },
+  {
+    "scene": 8,
+    "variant": "paraphrase",
+    "model": "minilm",
+    "direction": "back",
+    "base_move9_rank": 3,
+    "variant_move9_rank": 2,
+    "rank_change": -1
+  },
+  {
+    "scene": 8,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "fore",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  },
+  {
+    "scene": 8,
+    "variant": "paraphrase",
+    "model": "lexical",
+    "direction": "back",
+    "base_move9_rank": 9,
+    "variant_move9_rank": 9,
+    "rank_change": 0
+  }
+]

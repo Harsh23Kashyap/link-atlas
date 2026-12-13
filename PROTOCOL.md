@@ -1,0 +1,23 @@
+# Link Atlas: prospective threshold-stability study
+
+Status: frozen before embeddings or link scores are collected. No outcomes exist at this point.
+
+Question: when a fuzzy linkograph marks three moves as critical, how sensitive is that designation to its chosen similarity threshold? This extends the paper's acknowledged threshold-selection limitation with a reviewable sensitivity certificate. It does not test creativity, human influence, model accuracy, clinical outcomes, or the original participant findings.
+
+Source: Smith et al., Fuzzy Linkography, arXiv2502.04599v2, C&C2025. Released source pin4f6f4634dafb68dba60297e7c161c496a6407511. We independently implement the equations, without redistributing the unlicensed upstream code or data.
+
+Cohort: eight authored twelve-move creative traces, each in base/exact-copy/paraphrase variants,24 episodes288 move instances. Every variant replaces only move9; exact-copy repeats move3, paraphrase is author-intended rewording of move3. No human annotations or randomness; no population inference. Actor alternation is artificial and is not interpreted as conversation behavior.
+
+Embedding: sentence-transformers/all-MiniLM-L6-v2, cached revision1110a243fdf4706b3f48f1d95db1a4f5529b4d41, CPU, evaluation mode, normalized mean pooling as specified in the snapshot, float32 vectors, one thread, batch16. Deduplicate exact text before embedding; save all distinct text vectors and their mapping. Hash every consumed model/tokenizer/config file; no remote model code. Fail rather than silently substitute another model/revision. Library versions saved in requirements-lock.txt. A technical failure before scoring may be repaired with an explicit amendment; scientific inputs and primary endpoints stay frozen.
+
+Control: scikit-learn TF-IDF word1–2grams, lowercase, default tokenization, fit on all unique authored texts without labels, normalizedL2. This is a lexical comparison, not a human semantic ground truth. Compare patterns descriptively; equal numeric thresholds do not make models calibrated or equivalent.
+
+For each episode, model and direction, sum w(c,t)=max(0,(c-t)/(1-t)) over links to later moves (forelinks) or earlier moves (backlinks). The paper reference threshold is0.35. Threshold grid0.20,0.25,0.30,0.35,0.40,0.45,0.50. Select first three by descending score, with original move index as stable tie-break, matching the inspected source. Explicitly report ties and zero-score selections; a tie-break is not evidence that a move is uniquely important.
+
+Primary endpoint: count of the48 MiniLM episode/direction combinations whose deterministic top3 set is the same at all seven grid thresholds. Secondary: tie-aware guaranteed top3 intersection, zero-score selections, and sensitivity of the replaced move's reference-threshold rank between each variant and base. Lexical control is reported separately. No gain/accuracy claim.
+
+Further declared analysis: find every cosine activation breakpoint inside[.20,.50]; within each resulting open interval scores share denominator1-t, and numerator differences are linear. Add all pairwise rank-crossing roots inside their intervals, plus all boundary points and open-interval midpoints. Evaluate ranking and tie-aware membership at this complete candidate set (floating tolerance1e-9 for ties; round candidate positions to12decimals only for duplicate removal). Report whether the seven-point grid misses a deterministic set change found by this denser algebraic analysis, and guaranteed top3 intersection across all candidates. This is a numerical piecewise-linear diagnostic, not a formally machine-checked real-arithmetic proof. Preserve evaluation roots and candidate count. No human-interest/creativity inference.
+
+Independence: independent checker must reconstruct every cosine from saved vectors using scalar math, every weight/directional rank and primary count without importing collector/analyzer; independently check the candidate-root construction and midpoints. First collection preserved in Git before unchanged fresh collection. Require same saved cosine matrices and metric outcomes within1e-7; store actual differences, never overwrite first. New analysis must not retune thresholds, texts, pooling or rank rule to produce a positive result. Failure or instability remains visible.
+
+Application: show both the paper threshold and robustness range, selected move text, graph, score/rank curves, pairwise evidence, copy/paraphrase variants, and a downloadable source-bound review note. No in-browser embedding claim unless actually implemented and tested; custom precomputed cosine matrices may be supported as explicitly local numerical examples. All real findings and limits precede deeper disclosures.

@@ -1,0 +1,36 @@
+{
+  "all_scientific_outputs_byte_identical": true,
+  "frozen_inputs_unchanged": true,
+  "files": [
+    {
+      "file": "vectors.json",
+      "bytes": 1390455,
+      "sha256": "f552830f70b52ddac89ee59bc905b8bcb4b8fe2405c5e6a381c5e11b1a3be9f9",
+      "first_equals_fresh": true
+    },
+    {
+      "file": "links.json",
+      "bytes": 192025,
+      "sha256": "5a849d17ac7d1229fbb3d928ac057922bb762143319062e372a49f6386016053",
+      "first_equals_fresh": true
+    },
+    {
+      "file": "evaluated.json",
+      "bytes": 5044631,
+      "sha256": "f5477ae7f0049b4a536444ac4e7a90a268c0ac36c252364c82c058e6a37aa3d6",
+      "first_equals_fresh": true
+    },
+    {
+      "file": "summary.json",
+      "bytes": 823,
+      "sha256": "4cca32feee7b8d890d1247ce74f1b9bd9066207de87ff4589ee4542c2fad429d",
+      "first_equals_fresh": true
+    },
+    {
+      "file": "variant-comparison.json",
+      "bytes": 11469,
+      "sha256": "45ef5e1a1109953c1b2d64e14e9f7209705a711c7339bd38ec35449843d0c6d6",
+      "first_equals_fresh": true
+    }
+  ]
+}
