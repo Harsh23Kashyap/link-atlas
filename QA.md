@@ -22,3 +22,7 @@ Publication is not complete until exact-head CI, actual artifact/committed/hoste
 ## Explicit manual gaps
 
 Spoken screen reader, full keyboard-only journey,200% browser zoom, OS reduced-motion, print rendering and exhaustive rendered contrast are unverified. Browser extension overlays are not part of the application. Automated math/projection checks do not establish usability or accessibility conformance.
+
+## Publication attempts
+
+The first release at e2540e4 passed every scientific and application check and uploaded its Pages artifact, then reached the600second deployment timeout. The unchanged-head second attempt uploaded its own correct artifact but Pages immediately reported deployment_failed for that build version. Both failed attempts are retained in the private publication proof. The next release increases only the deployment wait to1,200seconds and records a new build version; science and runtime file hashes remain identical. Hosted success is still unproven until the final check.
