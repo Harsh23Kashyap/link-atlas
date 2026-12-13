@@ -39,4 +39,3 @@ jobs:
         id: deployment
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
-          timeout: 1200000

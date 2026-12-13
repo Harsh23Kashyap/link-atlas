@@ -26,3 +26,5 @@ Spoken screen reader, full keyboard-only journey,200% browser zoom, OS reduced-m
 ## Publication attempts
 
 The first release at e2540e4 passed every scientific and application check and uploaded its Pages artifact, then reached the600second deployment timeout. The unchanged-head second attempt uploaded its own correct artifact but Pages immediately reported deployment_failed for that build version. Both failed attempts are retained in the private publication proof. The next release increases only the deployment wait to1,200seconds and records a new build version; science and runtime file hashes remain identical. Hosted success is still unproven until the final check.
+
+The new-head release6b9af49/run49160073746 also passed verification/upload and failed in the Pages deployment step. Its annotation states that the requested1,200second wait was clamped to the allowed600second maximum. The larger timeout was ineffective and has been removed. This is a retained failed troubleshooting attempt, not a repaired deployment. No research or runtime files changed.
