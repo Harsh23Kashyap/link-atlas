@@ -1,5 +1,7 @@
 # Link Atlas
 
+[Live review desk](https://harsh23kashyap.github.io/link-atlas/) · [Repository](https://github.com/Harsh23Kashyap/link-atlas)
+
 A threshold review desk for fuzzy linkography. Across24 authored traces, MiniLM kept the same three selected moves across seven thresholds in11 of48 episode/direction combinations. A finer numerical interval analysis found no changes missed by that grid. This is sensitivity evidence, not a judgment of human creativity.
 
 The application pairs the graph with move text, score curves, tie-aware selection, copy/paraphrase variants, notes and exact-state exports. A local matrix desk lets a reviewer inspect precomputed similarities without uploading input. It does not embed text in the browser.
