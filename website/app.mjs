@@ -13,18 +13,20 @@ const motion = matchMedia("(prefers-reduced-motion: reduce)"),
   tabStorage = new Map();
 const storage = {
   get(key) {
+    if (tabStorage.has(key)) return tabStorage.get(key);
     try {
-      return localStorage.getItem(key) ?? tabStorage.get(key) ?? null;
+      return localStorage.getItem(key);
     } catch {
-      return tabStorage.get(key) ?? null;
+      return null;
     }
   },
   set(key, value) {
-    tabStorage.set(key, value);
     try {
       localStorage.setItem(key, value);
+      tabStorage.delete(key);
       return true;
     } catch {
+      tabStorage.set(key, value);
       return false;
     }
   },
@@ -346,7 +348,7 @@ $("save").addEventListener("click", () => {
   if (!bundle) return;
   $("note-status").textContent = storage.set(noteKey(), $("note").value)
     ? "Note saved for this trace in this browser."
-    : "Note kept in this tab; browser storage is unavailable. Export it before closing the tab.";
+    : "Note kept in this tab until you reload or close it. Browser storage is unavailable; export a copy.";
 });
 $("cancel").addEventListener("click", () => {
   stop();
