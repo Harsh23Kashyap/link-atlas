@@ -9,6 +9,44 @@ let index,
   timer = null,
   localReceipt = null;
 const controls = ["scene", "variant", "model", "direction"];
+const motion = matchMedia("(prefers-reduced-motion: reduce)"),
+  tabStorage = new Map();
+const storage = {
+  get(key) {
+    try {
+      return localStorage.getItem(key) ?? tabStorage.get(key) ?? null;
+    } catch {
+      return tabStorage.get(key) ?? null;
+    }
+  },
+  set(key, value) {
+    tabStorage.set(key, value);
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
+function scalePreference() {
+  const value = storage.get("link-atlas-scale") || "1";
+  const scale = ["1", "1.15", "1.3"].includes(value) ? value : "1";
+  $("scale").value = scale;
+  document.documentElement.style.setProperty("--font-scale", scale);
+}
+function availability(ready) {
+  for (const id of [
+    "threshold",
+    "play",
+    "reference",
+    "save",
+    "cancel",
+    "export",
+  ])
+    $(id).disabled = !ready;
+}
+scalePreference();
 const read = () => ({
   scene: $("scene").value,
   variant: $("variant").value,
@@ -40,7 +78,9 @@ function stop() {
     clearTimeout(timer);
     timer = null;
   }
-  $("play").textContent = "Sweep thresholds";
+  $("play").textContent = motion.matches
+    ? "Step threshold"
+    : "Sweep thresholds";
 }
 function drawGraph(matrix, scores, selection, t) {
   const g = $("graph");
@@ -97,7 +137,7 @@ function drawCurve(rows) {
     const y = 160 - v * 128;
     layer.append(
       svg("line", {
-        x1: 48,
+        x1: 80,
         x2: 860,
         y1: y,
         y2: y,
@@ -110,7 +150,7 @@ function drawCurve(rows) {
     );
   }
   const pts = rows.map((r) => [
-    48 + ((r.threshold - 0.2) / 0.3) * 812,
+    80 + ((r.threshold - 0.2) / 0.3) * 780,
     160 - (r.scores[chosen] / max) * 128,
   ]);
   layer.append(
@@ -138,23 +178,24 @@ function noteKey() {
   return `link-atlas-note:${bundle.episode.id}`;
 }
 function loadNote() {
-  try {
-    $("note").value = localStorage.getItem(noteKey()) || "";
-    $("note-status").textContent = "";
-  } catch {
-    $("note").value = "";
-    $("note-status").textContent =
-      "Browser storage unavailable. You can still export your note.";
-  }
+  $("note").value = bundle ? storage.get(noteKey()) || "" : "";
+  $("note-status").textContent = "";
 }
 function render() {
   if (!bundle) return;
+  const focusedMove = document.activeElement?.dataset.move;
   const state = read(),
     data = bundle.evaluation[state.model][state.direction],
     matrix = bundle.matrices[state.model],
     scores = weights(matrix, state.direction, state.threshold),
     rank = ranking(scores),
     move = bundle.episode.moves[chosen];
+  if (
+    localReceipt &&
+    (localReceipt.threshold !== state.threshold ||
+      localReceipt.direction !== state.direction)
+  )
+    clearLocal();
   $("threshold-value").textContent = state.threshold.toFixed(2);
   $("trace-title").textContent =
     `${bundle.episode.scene.replaceAll("-", " ")} / ${bundle.episode.variant}`;
@@ -173,6 +214,7 @@ function render() {
   rank.order.forEach((i, k) => {
     const b = document.createElement("button");
     b.className = "move";
+    b.dataset.move = String(i);
     b.setAttribute("aria-pressed", String(i === chosen));
     b.setAttribute(
       "aria-label",
@@ -180,11 +222,16 @@ function render() {
     );
     b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b><span class="move-name">${esc(bundle.episode.moves[i].text)}<small>${scores[i].toFixed(3)} · rank ${k + 1}${rank.selected.includes(i) ? " · selected" : ""}${rank.guaranteed.includes(i) ? " · guaranteed" : ""}</small></span>`;
     b.addEventListener("click", () => {
+      stop();
       chosen = i;
       render();
     });
     $("moves").append(b);
   });
+  if (focusedMove !== undefined)
+    $("moves")
+      .querySelector(`[data-move="${focusedMove}"]`)
+      ?.focus({ preventScroll: true });
   drawCurve(data.grid);
   $("score-rows").innerHTML = data.grid
     .map((r) => {
@@ -204,7 +251,9 @@ function render() {
     .join("");
 }
 async function load() {
+  const origin = document.activeElement?.id;
   stop();
+  availability(false);
   const token = ++request;
   bundle = null;
   $("review").hidden = true;
@@ -214,9 +263,10 @@ async function load() {
     if (!index) {
       const r = await fetch("data.json", { cache: "no-store" });
       if (!r.ok) throw Error("index");
-      index = await r.json();
-      if (!Array.isArray(index.cases) || index.cases.length !== 24)
+      const candidate = await r.json();
+      if (!Array.isArray(candidate.cases) || candidate.cases.length !== 24)
         throw Error("schema");
+      index = candidate;
       const scenes = [...new Set(index.cases.map((x) => x.scene))];
       $("scene").replaceChildren(
         ...scenes.map((s) => new Option(s.replaceAll("-", " "), s)),
@@ -250,6 +300,9 @@ async function load() {
     $("review").hidden = false;
     loadNote();
     render();
+    availability(true);
+    if (origin && document.activeElement === document.body)
+      $(origin === "retry" ? "scene" : origin)?.focus({ preventScroll: true });
   } catch {
     if (token !== request) return;
     $("status").textContent =
@@ -283,20 +336,25 @@ $("reference").addEventListener("click", () => {
   render();
 });
 $("retry").addEventListener("click", load);
-$("scale").addEventListener("change", () =>
-  document.documentElement.style.setProperty("--font-scale", $("scale").value),
-);
-$("save").addEventListener("click", () => {
-  try {
-    localStorage.setItem(noteKey(), $("note").value);
-    $("note-status").textContent = "Note saved for this trace.";
-  } catch {
-    $("note-status").textContent =
-      "Browser storage unavailable. Export to keep the note.";
-  }
+$("scale").addEventListener("change", () => {
+  storage.set("link-atlas-scale", $("scale").value);
+  scalePreference();
 });
-$("cancel").addEventListener("click", loadNote);
+$("note").addEventListener("focus", stop);
+$("save").addEventListener("click", () => {
+  stop();
+  if (!bundle) return;
+  $("note-status").textContent = storage.set(noteKey(), $("note").value)
+    ? "Note saved for this trace in this browser."
+    : "Note kept in this tab; browser storage is unavailable. Export it before closing the tab.";
+});
+$("cancel").addEventListener("click", () => {
+  stop();
+  loadNote();
+  $("note-status").textContent = "Restored the saved note for this trace.";
+});
 $("export").addEventListener("click", () => {
+  stop();
   if (!bundle) return;
   const state = read();
   download(`link-atlas-${bundle.episode.id}.json`, {
@@ -314,13 +372,17 @@ $("export").addEventListener("click", () => {
     saved_evaluation: bundle.evaluation[state.model][state.direction],
     limits: index.summary.limits,
   });
+  $("note-status").textContent =
+    "Your browser should download this selection and your current note as JSON.";
 });
+motion.addEventListener("change", stop);
 $("play").addEventListener("click", () => {
+  if (!bundle) return;
   if (timer !== null) {
     stop();
     return;
   }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (motion.matches) {
     $("threshold").value = String(
       Number($("threshold").value) >= 50
         ? 20
@@ -362,6 +424,7 @@ function clearLocal() {
 $("matrix").addEventListener("input", clearLocal);
 $("clear").addEventListener("click", clearLocal);
 $("calculate").addEventListener("click", () => {
+  stop();
   clearLocal();
   try {
     if ($("matrix").value.length > 40000)
@@ -374,6 +437,10 @@ $("calculate").addEventListener("click", () => {
         "Enter valid JSON with a matrix array and optional labels array.",
       );
     }
+    if (!raw || typeof raw !== "object" || Array.isArray(raw))
+      throw Error(
+        "Enter a JSON object with a matrix array and optional labels.",
+      );
     const data = validateMatrix(raw),
       state = read(),
       scores = weights(data.matrix, state.direction, state.threshold),
@@ -406,8 +473,10 @@ $("calculate").addEventListener("click", () => {
   }
 });
 $("local-export").addEventListener("click", () => {
+  stop();
   if (localReceipt) download("link-atlas-local-review.json", localReceipt);
 });
 for (const id of ["threshold", "direction"])
   $(id).addEventListener("input", clearLocal);
+stop();
 load();

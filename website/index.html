@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="Inspect threshold-sensitive critical moves in24 authored creative traces, using saved MiniLM embeddings and a lexical comparison."
+      content="Inspect threshold-sensitive critical moves in 24 authored creative traces, using saved MiniLM embeddings and a lexical comparison."
     />
     <title>Link Atlas · A threshold review desk</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.mjs"></script>
   </head>
@@ -69,7 +70,8 @@
             <h2 id="desk-title">Follow an idea through the links.</h2>
           </div>
           <p class="small">
-            Saved embeddings. No model or text is sent to a server.
+            Saved results; no model runs in this browser. Local input stays
+            here.
           </p>
         </div>
         <div class="controls">
@@ -160,18 +162,30 @@
               <h3 class="curve-title">
                 Selected move’s score across thresholds
               </h3>
-              <svg
-                id="curve"
-                viewBox="0 0 900 210"
-                role="img"
-                aria-labelledby="curve-label"
+              <p class="small">
+                Scroll the curve sideways to read every label. The table below
+                contains the seven saved settings.
+              </p>
+              <div
+                class="curve-scroll"
+                role="region"
+                tabindex="0"
+                aria-label="Selected move score curve"
               >
-                <title id="curve-label">
-                  Selected move weight over the seven declared thresholds
-                </title>
-              </svg>
+                <svg
+                  id="curve"
+                  viewBox="0 0 900 210"
+                  role="img"
+                  aria-labelledby="curve-label"
+                >
+                  <title id="curve-label">
+                    Selected move weight over the seven declared thresholds
+                  </title>
+                </svg>
+              </div>
               <div
                 class="table-wrap"
+                role="region"
                 tabindex="0"
                 aria-label="Selected move scores"
               >
@@ -201,7 +215,7 @@
             </aside>
           </div>
           <details>
-            <summary>All interval-candidate evidence</summary>
+            <summary>All evaluated threshold candidates</summary>
             <p>
               The numerical scan visits activation boundaries, pairwise score
               crossings and interval midpoints. Ties use tolerance 1e−9. It is
@@ -210,6 +224,7 @@
             <p id="interval-summary"></p>
             <div
               class="table-wrap"
+              role="region"
               tabindex="0"
               aria-label="Interval candidate table"
             >
@@ -231,6 +246,8 @@
               <p class="small">
                 Saved for this trace in this browser. Export includes the exact
                 threshold, direction, representation and source hashes.
+                Downloads include your current note; switching traces discards
+                unsaved edits.
               </p>
             </div>
             <div>
@@ -283,7 +300,7 @@
       </section>
       <section class="research">
         <p class="eyebrow">What the run establishes</p>
-        <h2>Sensitivity, with the limits attached.</h2>
+        <h2>The finer scan found no changes beyond the grid.</h2>
         <p>
           The seven-point grid and finer interval scan agreed on which MiniLM
           selections were stable in this suite. There is no demonstrated
@@ -298,7 +315,12 @@
             pinned locally and run on CPU. No participant data or human
             critical-move labels were used.
           </p>
-          <div class="table-wrap">
+          <div
+            class="table-wrap"
+            role="region"
+            tabindex="0"
+            aria-label="Study outcome comparisons"
+          >
             <table>
               <thead>
                 <tr>
