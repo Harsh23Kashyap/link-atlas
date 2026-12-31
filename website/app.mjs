@@ -218,10 +218,6 @@ function render() {
     b.className = "move";
     b.dataset.move = String(i);
     b.setAttribute("aria-pressed", String(i === chosen));
-    b.setAttribute(
-      "aria-label",
-      `Move ${i + 1}: ${bundle.episode.moves[i].text}`,
-    );
     b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b><span class="move-name">${esc(bundle.episode.moves[i].text)}<small>${scores[i].toFixed(3)} · rank ${k + 1}${rank.selected.includes(i) ? " · selected" : ""}${rank.guaranteed.includes(i) ? " · guaranteed" : ""}</small></span>`;
     b.addEventListener("click", () => {
       stop();
